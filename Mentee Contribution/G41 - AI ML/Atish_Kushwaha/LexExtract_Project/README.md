@@ -1,101 +1,65 @@
-# Open Data Intelligence Hub
+# Legal Clause Classification and Entity Extraction
 
-## Overview
+A reproducible extractive NLP baseline for contract text.
 
-Open Data Intelligence Hub is a collection of real-world analytics and intelligence projects built using open datasets from global organizations such as Stack Overflow, GitHub, NOAA, NASA, UNESCO, World Bank, FIFA, and others.
+## Features
+- Reads CUAD SQuAD-style `CUAD_v1.json`.
+- Builds clause examples from non-empty, exact CUAD answer spans.
+- Trains a TF-IDF + Logistic Regression multi-class classifier.
+- Extracts DATE and MONEY with conservative regex patterns.
+- Extracts ORG with spaCy NER when `en_core_web_sm` is installed; otherwise uses an organization-suffix fallback.
+- Validates every returned entity span against the original source.
+- Provides Streamlit UI, CLI, JSON output, and tests.
 
-This repository also includes project work contributed by the **G40 AI/ML Batch students of SURE Trust**, as part of their hands-on learning journey in data analytics, machine learning, and open-data intelligence.
+## Scope and limitations
+This runnable version is a traditional NLP baseline, **not** a BERT + BiLSTM-CRF implementation. CUAD does not directly supply complete token-level ORG/DATE/MONEY BIO labels, nor complete target labels for Indemnification and Force Majeure. Do not claim those missing labels were trained from CUAD. Add separately reviewed annotations before training those classes or a sequence tagger. Predictions require legal review; this is not legal advice.
 
-The primary objective of this repository is to learn and apply modern data analytics techniques using **Polars**, a high-performance DataFrame library designed for fast and efficient data processing.
+Offsets are zero-based Python character offsets into the exact original text; `end` is exclusive. Returned entity text must equal `source[start:end]`.
 
-Participants will perform:
+## Setup (Windows PowerShell)
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+Optional spaCy ORG model:
+```powershell
+python -m spacy download en_core_web_sm
+```
 
-- Data Cleaning
-- Data Transformation
-- Exploratory Data Analysis (EDA)
-- Statistical Analysis
-- Trend Analysis
-- Data Visualization
-- Business Intelligence Reporting
-- Insight Generation
+## Add CUAD
+Extract the official CUAD archive and copy `CUAD_v1.json` to `data/raw/CUAD_v1.json`. `master_clauses.xlsx` and `full_contract_txt/` are not required for this pipeline. Dataset is not bundled. Keep it local and follow CUAD CC BY 4.0 attribution/license terms and your organization's data policy.
 
-using real-world datasets and industry-relevant use cases.
+## Train
+```powershell
+python -m src.train --data data/raw/CUAD_v1.json --output models/clause_classifier.joblib
+```
+The diagnostic split is a random span split and may overestimate generalization because spans from the same contract can occur in both sets. For rigorous evaluation, split by contract. The final model is trained on all available examples.
 
----
+## Run
+```powershell
+streamlit run app.py
+```
+or:
+```powershell
+python -m src.predict --text-file path\to\contract.txt --model models/clause_classifier.joblib --output outputs/result.json
+```
 
-## Why Polars?
+## Test
+```powershell
+python -m pytest -q
+```
+Tests use synthetic fixtures and verify functionality, not legal accuracy.
 
-Polars is a next-generation DataFrame library built on Apache Arrow that offers:
-
-- Faster execution than traditional DataFrame libraries
-- Lazy Evaluation
-- Query Optimization
-- Parallel Processing
-- Memory Efficiency
-- Large Dataset Handling
-
-This repository focuses on solving analytics problems using Polars as the primary data processing framework.
-
----
-
-## Technology Stack
-
-### Core Analytics
-
-- Python
-- Polars
-
-### Visualization
-
-- Matplotlib
-- Plotly
-
-### Data Formats
-
-- CSV
-- Parquet
-- JSON
-
----
-
-## Learning Outcomes
-
-By completing these projects, participants will learn:
-
-- Polars DataFrames
-- Lazy vs Eager Execution
-- Filtering and Aggregation
-- Window Functions
-- Joins and GroupBy Operations
-- Data Cleaning Techniques
-- Time-Series Analysis
-- Trend Analysis
-- Data Visualization
-- Analytical Thinking
-
----
-
-## Mentee Task Index
-
-The repository currently tracks README-backed submissions for each task under [Mentee Contribution](Mentee%20Contribution).
-
-| Task | Submission README files |
-| ---- | ----------------------- |
-| [Addon Task - Regression Basics](Mentee%20Contribution/Addon%20Task%20-%20Regression%20Basics) | 6 |
-| [Task 1 - Data Analysis using Polars](Mentee%20Contribution/Task%201%20-%20Data%20Analysis%20using%20Polars) | 25 |
-| [Task 2 - GItHub Actions and Keep Alive Playwright Workflow for Streamlit Application](Mentee%20Contribution/Task%202%20-%20GItHub%20Actions%20and%20Keep%20Alive%20Playwright%20Workflow%20for%20Streamlit%20Application) | 7 |
-| [Task 3 - Custom Churn - Exploratory Data Analysis](Mentee%20Contribution/Task%203%20-%20Custom%20Churn%20-%20Exploratory%20Data%20Analysis) | 9 |
-| [Task 4 - Data Analysis using Pandas](Mentee%20Contribution/Task%204%20-%20Data%20Analysis%20using%20Pandas) | 10 |
-| [Task 5 - Reusable ML Pipleine](Mentee%20Contribution/Task%205%20-%20Reusable%20ML%20Pipleine) | 18 |
-| [Task 6 - Building a Recommendation System for E-Commerce](Mentee%20Contribution/Task%206%20-%20Building%20a%20Recommendation%20System%20for%20E-Commerce) | 19 |
-| [Task 7 - Multi-Algorithm Recommendation System Comparison](Mentee%20Contribution/Task%207%20-%20Multi-Algorithm%20Recommendation%20System%20Comparison) | 11 |
-| [Task 8 - Customer Segmentation with Actionable Business Insights](Mentee%20Contribution/Task%208%20-%20Customer%20Segmentation%20with%20Actionable%20Business%20Insights) | 12 |
-| [Task 9 - Optimized Classification Model with Feature Importance Analysis](Mentee%20Contribution/Task%209%20-%20Optimized%20Classification%20Model%20with%20Feature%20Importance%20Analysis) | 4 |
-
-See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the full contributor and README submission index.
-
----
-
-## Repository Goal
-
-Transform open datasets into actionable insights using modern, high-performance analytics with Polars, while showcasing the practical project work of the **G40 AI/ML Batch students of SURE Trust**.
+## GitHub
+Do not commit CUAD ZIP, contracts, private files, virtual environments, or generated models unless approved. Review `git status` before commit.
+```powershell
+git init
+git add .
+git status
+git commit -m "Add legal clause NLP baseline"
+git branch -M main
+git remote add origin <YOUR_REPOSITORY_URL>
+git push -u origin main
+```
