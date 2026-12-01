@@ -1,0 +1,4 @@
+streamlit>=1.50
+plotly>=5.18
+openpyxl>=3.1
+mysql-connector-python>=8.3

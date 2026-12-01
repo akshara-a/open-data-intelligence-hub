@@ -1,0 +1,22 @@
+{
+  "2d49ae7259a59b30c5c22649722be4df3f8ec19f53bc3948f4624ef01ecfbb97": {
+    "headers": [
+      "Asset Tag",
+      "Equipment Name",
+      "Commission Date",
+      "Capitalized Value",
+      "Jurisdiction",
+      "Filing Year",
+      "Recovery Term"
+    ],
+    "mapping": {
+      "Asset Tag": "asset_id",
+      "Capitalized Value": "cost",
+      "Commission Date": "placed_in_service_date",
+      "Equipment Name": "description",
+      "Filing Year": "tax_year",
+      "Jurisdiction": "region",
+      "Recovery Term": "useful_life_years"
+    }
+  }
+}
