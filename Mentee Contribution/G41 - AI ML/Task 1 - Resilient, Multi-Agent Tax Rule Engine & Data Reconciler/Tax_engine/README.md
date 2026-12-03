@@ -28,9 +28,6 @@ Email + CSV + Excel
         `--> audit_log.md
 ```
 
-> [!CAUTION]
-> **Educational use only.** This project is not tax advice, filing software, or a complete implementation of U.S. federal tax law. It must not be used to prepare or file a return. A qualified tax professional must independently validate asset classifications, eligibility, assumptions, and final results.
-
 ---
 
 ## Table of contents
@@ -51,7 +48,6 @@ Email + CSV + Excel
 - [Testing](#testing)
 - [Known limitations](#known-limitations)
 - [Frequently asked questions](#frequently-asked-questions)
-- [Disclaimer](#important-disclaimer)
 
 ---
 
@@ -537,12 +533,6 @@ No, not for core processing. Internet access is needed only for an optional conf
 The parser reads cached formula values. It does not calculate formulas itself.
 
 ---
-
-## Important disclaimer
-
-This repository is a **technical demonstration**, not legal, accounting, or tax software. It is not validated against every IRS rule, filing instruction, source document, or special circumstance.
-
-The sample assets and assumptions are fictional demonstration inputs. They do not establish property classification or tax eligibility for real assets.
 
 Before any real-world use:
 
