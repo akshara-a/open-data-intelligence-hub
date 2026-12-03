@@ -1,0 +1,46 @@
+{
+  "IN": {
+    "straight_line": {
+      "life_years": 5,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    },
+    "machine": {
+      "life_years": 5,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    },
+    "vehicle": {
+      "life_years": 8,
+      "method": "straight_line",
+      "max_deduction_ratio": 0.8
+    },
+    "computer": {
+      "life_years": 3,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    }
+  },
+  "US": {
+    "straight_line": {
+      "life_years": 5,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    },
+    "machine": {
+      "life_years": 7,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    },
+    "vehicle": {
+      "life_years": 5,
+      "method": "straight_line",
+      "max_deduction_ratio": 0.8
+    },
+    "computer": {
+      "life_years": 5,
+      "method": "straight_line",
+      "max_deduction_ratio": 1.0
+    }
+  }
+}
