@@ -1,0 +1,16 @@
+# Core
+pandas>=2.1
+openpyxl>=3.1
+pydantic>=2.5
+requests>=2.31
+python-dotenv>=1.0
+# API + dashboard
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9   # needed by FastAPI file uploads
+streamlit>=1.32
+# Testing
+pytest>=8.0
+httpx>=0.27               # needed by FastAPI TestClient if you add API tests
+# Optional: parse PDF tax documents in the Open Data pipeline
+pypdf>=4.0
