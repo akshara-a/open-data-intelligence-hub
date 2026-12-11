@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LexExtract | Legal Clause Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">L</span><div><strong>LexExtract</strong><small>Legal document intelligence</small></div></div><span class="status" id="apiStatus">Checking API…</span></header>
+<main class="container">
+  <section class="intro"><p class="eyebrow">CUAD-POWERED NLP WORKFLOW</p><h1>Find important clauses.<br><span>Extract what matters.</span></h1><p class="subhead">A deterministic, extraction-only assistant for reviewing contract language. No text is generated.</p></section>
+  <section class="workspace">
+    <div class="panel input-panel"><div class="panel-heading"><div><h2>Contract text</h2><p>Paste text or upload a TXT / CSV file.</p></div><button class="text-button" id="sampleBtn">Load sample</button></div>
+      <textarea id="contractText" placeholder="Paste a contract or selected contract section here…"></textarea>
+      <div class="upload-row"><label class="file-label" for="fileInput">＋ Choose file</label><input id="fileInput" type="file" accept=".txt,.csv"><span id="fileName">No file selected</span></div>
+      <div class="settings"><label>Entity confidence <b id="nerValue">0.85</b><input id="nerTau" type="range" min="0.50" max="0.99" step="0.01" value="0.85"></label><label>Clause confidence <b id="clauseValue">0.70</b><input id="clauseTau" type="range" min="0.40" max="0.99" step="0.01" value="0.70"></label></div>
+      <button class="primary-button" id="analyzeBtn">Analyze contract <span>→</span></button><p class="hint">Higher thresholds return fewer, more confident predictions.</p>
+    </div>
+    <div class="panel result-panel"><div class="panel-heading"><div><h2>Extraction results</h2><p>Model predictions with source offsets.</p></div><span class="result-count" id="resultCount">0 items</span></div>
+      <div id="message" class="empty-state"><div class="empty-icon">⌕</div><strong>Ready when you are</strong><p>Run an analysis to see extracted entities and clauses.</p></div>
+      <div id="results" hidden><div class="tabs"><button class="tab active" data-tab="clauses">Clauses <span id="clauseCount">0</span></button><button class="tab" data-tab="entities">Entities <span id="entityCount">0</span></button></div><div id="clauseResults" class="result-list"></div><div id="entityResults" class="result-list" hidden></div></div>
+    </div>
+  </section>
+  <section class="disclaimer"><strong>Important:</strong> LexExtract is a decision-support tool, not legal advice. CUAD does not contain gold ORG / DATE / MONEY annotations. A qualified legal professional should verify every result.</section>
+  <section class="metrics panel"><div class="panel-heading"><div><h2>Model information</h2><p>Training details and dataset limitations.</p></div></div><div id="metricsContent" class="metrics-content">Loading model information…</div></section>
+  <footer>LexExtract · CUAD research prototype</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
