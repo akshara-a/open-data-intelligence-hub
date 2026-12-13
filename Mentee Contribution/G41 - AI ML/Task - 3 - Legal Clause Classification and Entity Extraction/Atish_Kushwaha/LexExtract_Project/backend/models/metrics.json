@@ -1,0 +1,23 @@
+{
+  "training_examples": 13436,
+  "clause_answer_examples": 8018,
+  "ner_training_sentences": 43593,
+  "clause_labels": [
+    "Anti-Assignment",
+    "Audit Rights",
+    "Change of Control",
+    "Covenant Not to Sue",
+    "Exclusivity",
+    "Force Majeure",
+    "Governing Law",
+    "Indemnification",
+    "Insurance",
+    "Limitation of Liability",
+    "Liquidated Damages",
+    "Non-Compete",
+    "Other",
+    "Termination for Convenience",
+    "Warranty"
+  ],
+  "notes": "CUAD does not provide ORG/DATE/MONEY labels. NER labels are silver labels; Indemnification and Force Majeure are weak keyword-derived labels when present. Training metrics are not a substitute for a held-out human-labelled evaluation set."
+}

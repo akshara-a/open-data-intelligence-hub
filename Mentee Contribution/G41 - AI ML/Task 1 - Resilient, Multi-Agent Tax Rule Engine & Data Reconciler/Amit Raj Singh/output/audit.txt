@@ -1,0 +1,4 @@
+Tax reconciliation audit
+=========================
+Server purchase: value=120000.0 x quantity=1 / life=3 * ratio=IN rule = annual depreciation 40000.0; net value=80000.0.
+Delivery van: value=850000.0 x quantity=1 / life=8 * ratio=IN rule = annual depreciation 85000.0; net value=765000.0.
