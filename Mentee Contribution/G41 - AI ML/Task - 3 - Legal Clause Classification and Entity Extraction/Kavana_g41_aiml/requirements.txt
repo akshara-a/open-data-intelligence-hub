@@ -1,0 +1,6 @@
+﻿torch
+transformers
+spacy
+scikit-learn
+numpy
+pandas
