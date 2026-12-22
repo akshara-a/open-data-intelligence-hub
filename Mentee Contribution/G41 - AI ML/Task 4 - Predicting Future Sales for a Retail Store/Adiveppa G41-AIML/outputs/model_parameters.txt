@@ -1,0 +1,149 @@
+=== Chronological Data Split ===
+Training period: 2013-01-01 to 2017-06-01 (n=54)
+Testing period : 2017-07-01 to 2017-12-01 (n=6)
+
+=== Internal Training-Only Expanding Validation Folds ===
+  Fold 1: train 2013-01..2015-12 (n=36) -> val 2016-01..2016-06 (n=6)
+  Fold 2: train 2013-01..2016-06 (n=42) -> val 2016-07..2016-12 (n=6)
+  Fold 3: train 2013-01..2016-12 (n=48) -> val 2017-01..2017-06 (n=6)
+
+=== Selected Model Configurations ===
+
+[Naive Forecasting]
+  Configuration: Last observed training value (2017-06: 1,064,624)
+  Training CV RMSE: 236,692.20
+
+[Moving Average]
+  Configuration: Recursive 3-month moving average (no test actuals used)
+  Training CV RMSE: 191,044.76
+
+[ARIMA]
+  Configuration: ARIMA(2, 0, 2) (selected via expanding CV RMSE=151,137.75)
+  Training CV RMSE: 151,137.75
+  Top CV candidates (RMSE):
+    - (2, 0, 2): 151,137.75
+    - (1, 0, 2): 158,509.75
+    - (0, 0, 2): 162,453.73
+    - (1, 0, 1): 168,159.32
+    - (2, 0, 0): 169,671.42
+
+  Fitted Statsmodels Summary:
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                  sales   No. Observations:                   54
+Model:                 ARIMA(2, 0, 2)   Log Likelihood                -691.231
+Date:                Mon, 07 Dec 2026   AIC                           1394.461
+Time:                        23:17:57   BIC                           1406.395
+Sample:                    01-01-2013   HQIC                          1399.064
+                         - 06-01-2017                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const       7.788e+05   3.59e+04     21.665      0.000    7.08e+05    8.49e+05
+ar.L1          1.6116      0.138     11.667      0.000       1.341       1.882
+ar.L2         -0.8519      0.115     -7.417      0.000      -1.077      -0.627
+ma.L1         -0.7343      0.184     -4.001      0.000      -1.094      -0.375
+ma.L2          0.2463      0.309      0.797      0.425      -0.359       0.852
+sigma2      8.268e+09      0.052   1.58e+11      0.000    8.27e+09    8.27e+09
+===================================================================================
+Ljung-Box (L1) (Q):                   0.05   Jarque-Bera (JB):                 0.52
+Prob(Q):                              0.82   Prob(JB):                         0.77
+Heteroskedasticity (H):               1.26   Skew:                            -0.23
+Prob(H) (two-sided):                  0.63   Kurtosis:                         2.87
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+[2] Covariance matrix is singular or near-singular, with condition number 1.29e+31. Standard errors may be unstable.
+
+[Holt-Winters]
+  Configuration: ExponentialSmoothing(trend=add, damped_trend=True, seasonal=mul, seasonal_periods=12) | CV RMSE=21,295.85
+  Training CV RMSE: 21,295.85
+  Top CV candidates (RMSE):
+    - ('add', True, 'mul'): 21,295.85
+    - (None, False, 'mul'): 23,779.98
+    - ('mul', False, 'mul'): 24,035.05
+    - ('add', False, 'mul'): 24,109.21
+    - ('add', True, 'add'): 28,619.46
+
+  Fitted Statsmodels Summary:
+                       ExponentialSmoothing Model Results                       
+================================================================================
+Dep. Variable:                    sales   No. Observations:                   54
+Model:             ExponentialSmoothing   SSE                     5454627020.846
+Optimized:                         True   AIC                           1029.260
+Trend:                         Additive   BIC                           1063.073
+Seasonal:                Multiplicative   AICC                          1051.613
+Seasonal Periods:                    12   Date:                 Mon, 07 Dec 2026
+Box-Cox:                          False   Time:                         23:17:59
+Box-Cox Coeff.:                    None                                         
+=================================================================================
+                          coeff                 code              optimized      
+---------------------------------------------------------------------------------
+smoothing_level               0.5228232                alpha                 True
+smoothing_trend                0.000000                 beta                 True
+smoothing_seasonal             0.000000                gamma                 True
+initial_level                6.5201e+05                  l.0                 True
+initial_trend                 8761.1906                  b.0                 True
+damping_trend                 0.9801453                  phi                 True
+initial_seasons.0             0.6839783                  s.0                 True
+initial_seasons.1             0.6857906                  s.1                 True
+initial_seasons.2             0.8990751                  s.2                 True
+initial_seasons.3             1.0093242                  s.3                 True
+initial_seasons.4             1.1103049                  s.4                 True
+initial_seasons.5             1.1387458                  s.5                 True
+initial_seasons.6             1.2416869                  s.6                 True
+initial_seasons.7             1.0894506                  s.7                 True
+initial_seasons.8             0.9739908                  s.8                 True
+initial_seasons.9             0.9326809                  s.9                 True
+initial_seasons.10            0.9676762                 s.10                 True
+initial_seasons.11            0.7064357                 s.11                 True
+---------------------------------------------------------------------------------
+
+[SARIMA]
+  Configuration: SARIMAX(2, 1, 0)x(0, 1, 0, 12) | CV RMSE=30,285.40
+  Training CV RMSE: 30,285.40
+  Top CV candidates (RMSE):
+    - ((2, 1, 0), (0, 1, 0, 12)): 30,285.40
+    - ((1, 1, 0), (0, 1, 0, 12)): 30,379.68
+    - ((0, 1, 1), (0, 1, 0, 12)): 30,381.49
+    - ((1, 1, 1), (0, 1, 1, 12)): 30,964.24
+    - ((2, 1, 0), (0, 1, 1, 12)): 30,992.85
+
+  Fitted Statsmodels Summary:
+                                     SARIMAX Results                                      
+==========================================================================================
+Dep. Variable:                              sales   No. Observations:                   54
+Model:             SARIMAX(2, 1, 0)x(0, 1, 0, 12)   Log Likelihood                -458.858
+Date:                            Mon, 07 Dec 2026   AIC                            923.717
+Time:                                    23:18:18   BIC                            928.857
+Sample:                                01-01-2013   HQIC                           925.589
+                                     - 06-01-2017                                         
+Covariance Type:                              opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+ar.L1          0.0247      0.146      0.168      0.866      -0.262       0.312
+ar.L2         -0.0473      0.143     -0.331      0.740      -0.327       0.232
+sigma2      3.198e+08    1.3e-10   2.46e+18      0.000     3.2e+08     3.2e+08
+===================================================================================
+Ljung-Box (L1) (Q):                   0.01   Jarque-Bera (JB):                 3.87
+Prob(Q):                              0.94   Prob(JB):                         0.14
+Heteroskedasticity (H):               1.05   Skew:                            -0.75
+Prob(H) (two-sided):                  0.93   Kurtosis:                         3.10
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+[2] Covariance matrix is singular or near-singular, with condition number 9.04e+32. Standard errors may be unstable.
+
+=== Test Period Evaluation Summary (Jul 2017 – Dec 2017) ===
+            Model       MAE      RMSE  MAPE (%)
+Naive Forecasting 158842.67 189129.08     18.98
+   Moving Average 139448.79 171553.64     16.51
+            ARIMA 156727.30 170958.33     16.74
+     Holt-Winters  14978.79  16260.18      1.72
+           SARIMA   7573.64   8661.49      0.85
+
+Lowest Test RMSE Model: SARIMA (RMSE=8,661.49, MAE=7,573.64, MAPE=0.85%)

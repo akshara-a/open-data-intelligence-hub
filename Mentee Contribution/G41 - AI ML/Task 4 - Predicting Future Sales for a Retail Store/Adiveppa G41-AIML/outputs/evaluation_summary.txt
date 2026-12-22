@@ -1,0 +1,50 @@
+=== Model Evaluation Summary ===
+All metrics independently verified against outputs/test_predictions.csv (Jul-Dec 2017, n=6).
+
+            Model       MAE      RMSE  MAPE (%)  Training_CV_RMSE  Test_RMSE_Rank
+Naive Forecasting 158842.67 189129.08     18.98         236692.20               5
+   Moving Average 139448.79 171553.64     16.51         191044.76               4
+            ARIMA 156727.30 170958.33     16.74         151137.75               3
+     Holt-Winters  14978.79  16260.18      1.72          21295.85               2
+           SARIMA   7573.64   8661.49      0.85          30285.40               1
+
+Best Model by Test RMSE: SARIMA (RMSE=8,661.49, MAE=7,573.64, MAPE=0.85%)
+
+=== Statistical Interpretation ===
+1. Why SARIMA performed best on the test period: SARIMA(2,1,0)(0,1,0,12) combines first-order differencing (d=1) for upward trend drift with 12-month seasonal differencing (D=1) to preserve the peak-to-trough pattern (Jul peak to Dec drop), yielding RMSE=8,661.49 and MAPE=0.85%.
+2. Internal Validation vs. Final Test Results: Holt-Winters was selected as primary by training-only expanding CV (lowest mean CV RMSE=21,295.85). SARIMA had the lowest test RMSE (8,661.49) while Holt-Winters had test RMSE=16,260.18.
+   The test period was examined earlier in project development and is not claimed as a completely untouched independent holdout; a new unseen dataset or future period is required for strictly independent assessment.
+3. Why Naive and Moving Average struggled: Both produce flat or rapidly flattening trajectories from June 2017 (1,064,624) and cannot anticipate the July surge (1,171,393) or the sharp December decline (695,170).
+4. Why non-seasonal ARIMA(2,0,2) underperformed: Without a 12-month seasonal mechanism, ARIMA decays smoothly toward its unconditional mean (~778,800) and misses monthly seasonal turning points.
+5. Sample-size limitation: Because the test period has only 6 observations (Jul-Dec 2017), a small-sample ranking difference between two strong seasonal models (SARIMA and Holt-Winters) should be interpreted cautiously.
+
+=== SARIMA 95% Prediction Interval Analysis ===
+Bounds ordered (lower < upper): True
+Empirical test coverage: 6/6 (100.0%)
+Interval width (min / mean / max): 70,100.66 / 126,125.10 / 169,856.95
+Interpretation note: A 95% prediction interval quantifies forecast uncertainty under the fitted SARIMA model's assumptions (Gaussian white-noise innovations and fixed structure). Observing 6/6 test actuals inside the intervals on a 6-month holdout does NOT guarantee 95% future empirical coverage.
+
+               actual      SARIMA  SARIMA_lower_95  SARIMA_upper_95  bounds_ordered  interval_width  forecast_error  abs_error  within_95_ci
+date                                                                                                                                        
+2017-07-01  1171393.0  1181158.94       1146108.61       1216209.27            True        70100.66        -9765.94    9765.94          True
+2017-08-01  1026403.0  1023474.06        973290.40       1073657.72            True       100367.32         2928.94    2928.94          True
+2017-09-01   935263.0   938776.96        878002.74        999551.19            True       121548.45        -3513.96    3513.96          True
+2017-10-01   891160.0   905603.90        835868.30        975339.50            True       139471.20       -14443.90   14443.90          True
+2017-11-01   928837.0   933417.03        855714.04       1011120.02            True       155405.99        -4580.03    4580.03          True
+2017-12-01   695170.0   705379.09        620450.62        790307.57            True       169856.95       -10209.09   10209.09          True
+
+=== Seven Assignment Questions (Grounded in Project Findings) ===
+Q1. What makes time series data different from traditional datasets?
+  Time series observations are sequentially ordered in time and exhibit temporal dependence (autocorrelation, trend, and seasonality). Unlike i.i.d. tabular rows, past values directly influence future values.
+Q2. Does the dataset exhibit seasonality or an increasing trend?
+  Yes, both. Annual sales increased each year from 7.94M (2013) to 10.73M (2017), and multiplicative decomposition shows strong 12-month seasonality peaking in July (factor 1.3002) and dipping in Jan-Feb (~0.722) and Dec (0.7394).
+Q3. Is the time series stationary? How was this determined?
+  No, the raw training series is non-stationary. While constant-only ADF gave p=0.0017 due to 11 autoregressive lags, trend-aware ADF ('ct') yielded ADF=-2.4602 (p=0.3481 >= 0.05) and d=1 alone gave p=0.6197. Combining first-order and seasonal differencing (d=1, D=1, s=12) achieved strong stationarity (ADF=-5.9196, p<0.0001).
+Q4. Why should time series data not be randomly shuffled?
+  Random shuffling destroys chronological ordering, autocorrelation structure, and seasonal continuity, and leaks future observations into training—producing artificially optimistic evaluation scores.
+Q5. Which forecasting model performed best, and why?
+  The primary model is Holt-Winters, selected only by training-only CV RMSE (21,295.85). SARIMA(2,1,0)(0,1,0,12) had the lowest observed 6-month test RMSE (RMSE=8,661.49, MAE=7,573.64, MAPE=0.85%); test RMSE did not select or tune the primary model.
+Q6. Can a model perform well on historical data but poorly on future data?
+  Yes. Overfitting historical noise, failing to capture structural seasonality (as seen with ARIMA(2,0,2)), or regime shifts between past and future periods can cause strong in-sample fit but poor out-of-sample generalization.
+Q7. How can a retail store use these predictions to make business decisions?
+  Stores can align inventory procurement ahead of the May-August summer surge, scale seasonal staffing up for peak summer demand and down during Jan-Feb/Dec troughs, and use 95% prediction interval bounds for safety-stock planning.
