@@ -1,0 +1,82 @@
+=== Future Six-Month Retail Sales Forecast Summary (Jan 2018 – Jun 2018) ===
+Selected Primary Model: Holt-Winters
+Training-Only Chronological CV RMSE: 21,295.85
+Training Data Used for Final Refit: Complete historical dataset (2013-01-01 to 2017-12-01, n=60 months)
+
+Model-Selection Limitation Note:
+  Holt-Winters was selected only after comparing mean RMSE across chronological expanding
+  windows inside the 54-month training period. The final Jul-Dec 2017 test period was not used
+  for model selection or tuning in the revised implementation and is retained as a comparative
+  evaluation. Because these test results were examined during earlier project development,
+  the holdout is not claimed as completely untouched or strictly independent.
+
+=== Six-Month Point Forecasts & 95% Prediction Intervals ===
+  2018-01: Forecast=668,188.23 [95% CI: 646,185.95 .. 681,035.77, width=34,849.82] | Prior Year (2017-01): 617,306 (YoY: +8.24%)
+  2018-02: Forecast=671,900.39 [95% CI: 649,395.78 .. 691,549.44, width=42,153.67] | Prior Year (2017-02): 621,369 (YoY: +8.13%)
+  2018-03: Forecast=883,246.64 [95% CI: 852,840.48 .. 910,010.89, width=57,170.41] | Prior Year (2017-03): 822,667 (YoY: +7.36%)
+  2018-04: Forecast=994,195.10 [95% CI: 961,551.59 .. 1,024,881.89, width=63,330.30] | Prior Year (2017-04): 938,862 (YoY: +5.89%)
+  2018-05: Forecast=1,096,490.92 [95% CI: 1,059,793.81 .. 1,128,305.23, width=68,511.42] | Prior Year (2017-05): 1,020,686 (YoY: +7.43%)
+  2018-06: Forecast=1,127,402.53 [95% CI: 1,088,921.78 .. 1,164,332.74, width=75,410.96] | Prior Year (2017-06): 1,064,624 (YoY: +5.90%)
+
+Forecasted H1 2018 Total (Jan-Jun 2018): 5,441,423.81 units
+Actual H1 2017 Total (Jan-Jun 2017)    : 5,085,514 units
+Projected H1 Year-over-Year Change     : +7.00%
+Projected H1 2018 Low Month            : January 2018 (668,188.23 units)
+Projected H1 2018 Peak Month           : June 2018 (1,127,402.53 units)
+95% Interval Width Range               : 34,849.82 (Jan 2018) to 75,410.96 (Jun 2018)
+
+=== Business Insights & Operational Recommendations ===
+1. Trend & Seasonal Trajectory:
+   - Total H1 2018 sales are projected at 5,441,424 units (+7.00% vs H1 2017's 5,085,514),
+     continuing the multi-year upward trajectory observed from 2013 (7.94M) through 2017 (10.73M).
+   - Consistent with 2013-2017 seasonal indices (Jan 0.7226, Feb 0.7220, Jul 1.3002), winter demand remains
+     subdued in January (668,188) before rebounding sharply in March and climbing
+     toward June (1,127,403).
+2. Inventory Management & Purchasing Decisions:
+   - Keep Q1 winter inventory lean in Jan-Feb to reduce carrying costs and markdowns after December's dip.
+   - Begin ramping supplier purchase orders in February ahead of the sharp March spring inflection, and build
+     buffer stock in April-June ahead of the annual July peak.
+3. Workforce & Staffing Planning:
+   - Maintain baseline core staffing during the slower Jan-Feb winter trough.
+   - Schedule seasonal/part-time hiring and shift expansions starting in March and scaling through June-July.
+4. Budget Planning & Cash Flow:
+   - Align monthly revenue projections, working capital, and supplier payment schedules with the ~70%+ volume
+     expansion from Jan-Feb lows to June-July summer highs rather than flat monthly budgets.
+5. Reducing Overstocking & Stockouts via Uncertainty Bounds:
+   - Use the 95% prediction interval widths (34,850 to 75,411 units) to size safety stock:
+     hold extra safety inventory up to upper_95 for fast-moving items entering May-June, while avoiding
+     over-ordering above point forecasts during slower Jan-Feb months.
+
+=== Refitted Holt-Winters Model Summary (n=60) ===
+                       ExponentialSmoothing Model Results                       
+================================================================================
+Dep. Variable:                    sales   No. Observations:                   60
+Model:             ExponentialSmoothing   SSE                     5903014696.020
+Optimized:                         True   AIC                           1138.263
+Trend:                         Additive   BIC                           1173.867
+Seasonal:                Multiplicative   AICC                          1157.263
+Seasonal Periods:                    12   Date:                 Mon, 07 Dec 2026
+Box-Cox:                          False   Time:                         23:06:00
+Box-Cox Coeff.:                    None                                         
+=================================================================================
+                          coeff                 code              optimized      
+---------------------------------------------------------------------------------
+smoothing_level               0.5445457                alpha                 True
+smoothing_trend                0.000000                 beta                 True
+smoothing_seasonal             0.000000                gamma                 True
+initial_level                6.5201e+05                  l.0                 True
+initial_trend                 8795.5005                  b.0                 True
+damping_trend                 0.9839837                  phi                 True
+initial_seasons.0             0.6841930                  s.0                 True
+initial_seasons.1             0.6856877                  s.1                 True
+initial_seasons.2             0.8984073                  s.2                 True
+initial_seasons.3             1.0079991                  s.3                 True
+initial_seasons.4             1.1081989                  s.4                 True
+initial_seasons.5             1.1359053                  s.5                 True
+initial_seasons.6             1.2409842                  s.6                 True
+initial_seasons.7             1.0869884                  s.7                 True
+initial_seasons.8             0.9751108                  s.8                 True
+initial_seasons.9             0.9313718                  s.9                 True
+initial_seasons.10            0.9661432                 s.10                 True
+initial_seasons.11            0.7088702                 s.11                 True
+---------------------------------------------------------------------------------
